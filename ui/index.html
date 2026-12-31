@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>nudge</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+  <form id="search" autocomplete="off">
+    <a id="home" href="/">nudge</a>
+    <label for="repo">repo</label>
+    <input id="repo" name="repo" spellcheck="false" list="repos">
+    <datalist id="repos"></datalist>
+    <label for="user">user</label>
+    <input id="user" name="user" spellcheck="false" list="users" title="Whose queue to show. Pick an id from the list, or type one and press Enter.">
+    <datalist id="users"></datalist>
+    <input id="q" name="q" spellcheck="false" aria-label="GitHub search query" placeholder="GitHub search syntax; @me becomes the id in the user field">
+    <button type="submit">Search</button>
+    <span id="who"></span>
+  </form>
+  <p id="status"></p>
+  <p id="presets"></p>
+  <ul id="notes"></ul>
+</header>
+<main>
+  <nav id="facets" aria-label="Filters"></nav>
+  <section id="results">
+    <p id="tools">
+      <input id="filter" type="search" spellcheck="false" aria-label="Filter the list" placeholder="filter by title, author, label, path">
+      <a id="stats-toggle" href="#">stats</a>
+      <a id="to-filters" href="#">filters</a>
+      <a id="clear" href="#">clear filters</a>
+      <span id="keys">/ search &nbsp; u user &nbsp; j k move &nbsp; o open</span>
+    </p>
+    <table id="stats" hidden></table>
+    <table id="list">
+      <thead><tr id="head"></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" hidden></p>
+  </section>
+</main>
+<div id="card" hidden></div>
+</body>
+</html>

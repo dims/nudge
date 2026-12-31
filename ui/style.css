@@ -1,0 +1,203 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+
+:root {
+    color-scheme: light dark;
+    --text: #222;
+    --muted: #6a6a6a;
+    --bg: #fff;
+    --band: #f4f4f4;
+    --line: #ddd;
+    --link: #0b5cad;
+    --mark: #fff3b0;
+    --good: #1c6b2a;
+    --bad: #a3271f;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text: #d6d6d6;
+        --muted: #949494;
+        --bg: #181a1b;
+        --band: #222527;
+        --line: #383c3f;
+        --link: #7db4ec;
+        --mark: #4a4010;
+        --good: #7cc48a;
+        --bad: #ee8a82;
+    }
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    color: var(--text);
+    background: var(--bg);
+    font: 14px/1.45 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+p, ul { margin: 0; }
+
+input, button, select {
+    font: inherit;
+    color: inherit;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 3px 6px;
+}
+input:focus, button:focus-visible { outline: 2px solid var(--link); outline-offset: -1px; }
+button { background: var(--band); cursor: pointer; }
+
+header { padding: 8px 12px 6px; border-bottom: 1px solid var(--line); background: var(--band); }
+
+#search { display: flex; gap: 6px; align-items: center; }
+#home { font-weight: 700; color: var(--text); margin-right: 6px; }
+#search label { color: var(--muted); }
+#repo { width: 204px; }
+#user { width: 124px; }
+#q { flex: 1; min-width: 200px; font-family: var(--mono); font-size: 13px; }
+#who { color: var(--muted); white-space: nowrap; display: flex; gap: 10px; }
+#who .shown { color: var(--text); font-weight: 600; }
+
+#status { margin-top: 6px; color: var(--muted); display: flex; flex-wrap: wrap; column-gap: 16px; }
+#status .error { color: var(--bad); }
+#presets { margin-top: 3px; display: flex; flex-wrap: wrap; column-gap: 14px; }
+#presets a { white-space: nowrap; }
+#presets a.on { color: var(--text); font-weight: 700; }
+#presets .n, #facets .n { color: var(--muted); font-weight: 400; }
+#notes { margin-top: 4px; padding-left: 16px; color: var(--muted); overflow-wrap: anywhere; }
+#notes:empty { display: none; }
+
+main { display: flex; align-items: flex-start; }
+
+#facets { flex: 0 0 236px; padding: 8px 8px 40px 12px; border-right: 1px solid var(--line); min-height: 80vh; }
+#facets h2 { margin: 10px 0 2px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+#facets h2 a { float: right; display: inline; padding: 0; margin: 0; color: var(--link); font-weight: 400; text-transform: none; letter-spacing: 0; }
+#facets .hint { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+#facets a { display: flex; align-items: center; gap: 6px; padding: 1px 4px; margin: 0 -4px; color: var(--text); }
+#facets a:hover { background: var(--band); text-decoration: none; }
+#facets a input { flex: none; margin: 0; padding: 0; pointer-events: none; }
+#facets a .v { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A picked value keeps a highlight, so that the active filters stand out in a long column. */
+#facets a.on, #facets a.off { background: var(--mark); }
+#facets a.on .v { font-weight: 700; }
+#facets a.off .v { text-decoration: line-through; }
+#facets a.zero { color: var(--muted); }
+#facets a.more { display: block; color: var(--link); }
+#facets h2 a:hover, #facets a.more:hover { background: none; text-decoration: underline; }
+
+#results { flex: 1; min-width: 0; padding: 8px 12px 60px; }
+#tools { display: flex; gap: 14px; align-items: center; margin-bottom: 6px; }
+#filter { width: 300px; }
+#keys { margin-left: auto; color: var(--muted); font-size: 13px; }
+#to-filters { display: none; }
+
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 4px 10px 4px 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; white-space: nowrap; color: var(--muted); border-bottom-color: var(--text); }
+th a { color: inherit; }
+th.sorted a { color: var(--text); }
+th.num { text-align: right; }
+td.num { text-align: right; font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+td.word { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Fixed widths for all columns but the title, which takes the rest. */
+#list { table-layout: fixed; }
+th.c-score { width: 58px; }
+th.c-ping { width: 104px; }
+th.c-turn { width: 140px; }
+th.c-state { width: 164px; }
+th.c-size { width: 130px; }
+th.c-wait { width: 66px; }
+th.c-age { width: 50px; }
+th.c-upd { width: 66px; }
+
+#rows tr:hover, #rows tr.sel { background: var(--band); }
+#rows tr.sel td:first-child { box-shadow: inset 2px 0 0 var(--text); }
+#rows tr.dim td, #rows tr.dim .title { color: var(--muted); }
+.title { color: var(--text); font-weight: 600; }
+.prn { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-right: 6px; }
+.meta { display: block; color: var(--muted); font-size: 13px; }
+.meta span { margin-right: 10px; }
+.meta a { color: inherit; }
+.sub { display: block; color: var(--muted); font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
+.go { color: var(--good); font-weight: 600; }
+.stop { color: var(--bad); }
+.plus { color: var(--good); }
+.minus { color: var(--bad); }
+.approx { color: var(--muted); cursor: help; }
+
+#stats { width: auto; margin: 0 0 10px; }
+#stats td, #stats th { padding: 2px 18px 2px 0; border: 0; }
+#stats th { color: var(--muted); font-weight: 400; }
+#stats td { font-family: var(--mono); font-size: 13px; }
+
+#empty { padding: 20px 0; color: var(--muted); }
+
+#card {
+    position: absolute;
+    z-index: 5;
+    width: min(840px, calc(100vw - 40px));
+    padding: 8px 10px;
+    background: var(--bg);
+    border: 1px solid var(--text);
+    box-shadow: 2px 2px 0 var(--line);
+    pointer-events: none;
+    font-size: 13px;
+}
+#card h3 { margin: 0 0 4px; font-size: 14px; }
+#card dl { display: grid; grid-template-columns: 92px 1fr; gap: 2px 10px; margin: 0; }
+#card dt { color: var(--muted); }
+#card dd { margin: 0; overflow-wrap: anywhere; }
+#card dd div { padding-left: 1em; text-indent: -1em; }
+#card code { font-family: var(--mono); font-size: 12.5px; }
+#card q { quotes: none; background: var(--mark); }
+
+/* A narrower window first loses the last two columns, then gets narrower columns, then the
+   filters move under the list, and at last the title gets a line of its own. */
+@media (max-width: 1400px) {
+    #list th.c-age, #list td:nth-child(8), #list th.c-upd, #list td:nth-child(9) { display: none; }
+}
+
+@media (max-width: 1280px) {
+    th.c-ping { width: 84px; }
+    th.c-turn { width: 100px; }
+    th.c-state { width: 144px; }
+    td.word { white-space: normal; }
+}
+
+@media (max-width: 1160px) {
+    main { flex-direction: column-reverse; align-items: stretch; }
+    #facets { flex: none; border-right: 0; border-top: 1px solid var(--line); min-height: 0; columns: 220px; }
+    #facets h2 { break-after: avoid; }
+    #search, #tools { flex-wrap: wrap; }
+    #q { min-width: 320px; }
+    #keys { display: none; }
+    #to-filters { display: inline; }
+}
+
+@media (max-width: 900px) {
+    #list, #list thead, #list tbody { display: block; }
+    #list tr {
+        display: grid;
+        grid-template-columns: 46px minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.4fr) 120px 52px;
+        column-gap: 10px;
+        padding: 3px 0 3px 6px;
+        border-bottom: 1px solid var(--line);
+    }
+    #list thead tr { border-bottom-color: var(--text); }
+    #list th, #list td { width: auto; padding: 1px 0; border: 0; }
+    #list th.c-pr, #list td:nth-child(2) { grid-column: 1 / -1; grid-row: 1; }
+    #rows tr.sel { box-shadow: inset 2px 0 0 var(--text); }
+    #rows tr.sel td:first-child { box-shadow: none; }
+}
+
+@media (max-width: 520px) {
+    #list tr { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #list th.num, #list td.num { text-align: left; }
+    #repo, #user, #filter { flex: 1; width: auto; min-width: 0; }
+    #q { flex-basis: 100%; min-width: 0; }
+}
